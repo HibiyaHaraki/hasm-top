@@ -38,6 +38,10 @@ const styles = `
   .HASM_UseCases_ModelHeading { margin-bottom: 16px; }
   .HASM_UseCases_ModelHeading h2 { margin: 4px 0 2px; font-size: clamp(1.2rem, 2.4vw, 1.7rem); line-height: 1.3; }
   .HASM_UseCases_ModelHeading p { margin: 0; color: var(--theme-muted); font-size: 0.9rem; }
+  .HASM_UseCases_Explain { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 16px; }
+  .HASM_UseCases_Explain article { padding: 14px 16px; border: 1px solid var(--theme-border); border-radius: 10px; background: var(--theme-textbackground); }
+  .HASM_UseCases_Explain h3 { margin: 0 0 6px; color: var(--theme-accent-readable); font-size: 0.85rem; letter-spacing: 0.08em; }
+  .HASM_UseCases_Explain p { margin: 0; color: var(--theme-text); font-size: 0.92rem; line-height: 1.75; }
   .HASM_UseCases_Model .visualizer-page { min-height: 0; padding: 0; gap: 10px; }
   .HASM_UseCases_Model .graph-stage { height: min(56vh, 520px); min-height: 340px; flex: 0 0 auto; }
   @keyframes hasm-usecases-flow { to { stroke-dashoffset: -68; } }
@@ -47,6 +51,7 @@ const styles = `
     .HASM_UseCases_Visual { max-width: 560px; }
     .HASM_UseCases_ScenarioGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .HASM_UseCases_Model { padding: 14px; }
+    .HASM_UseCases_Explain { grid-template-columns: 1fr; }
     .HASM_UseCases_Model .graph-stage { min-height: 320px; }
   }
   @media (max-width: 420px) {
@@ -136,6 +141,16 @@ export const HASM_Use_Cases_Page = ({ onNavigateHome }) => {
             <div className="HASM_UseCases_Kicker">{t.useCasesModelTitle}</div>
             <h2 id="hasm-usecases-model-title">{selectedScenario[0]}</h2>
             <p>{selectedScenario[1]}</p>
+          </div>
+          <div className="HASM_UseCases_Explain">
+            <article>
+              <h3>{t.useCasesHowToUse}</h3>
+              <p>{selectedScenario[2]}</p>
+            </article>
+            <article>
+              <h3>{t.useCasesHowToRead}</h3>
+              <p>{selectedScenario[3]}</p>
+            </article>
           </div>
           <HasmVisualizerComponent
             key={USE_CASE_HASM_MODELS[selectedIndex].id}
