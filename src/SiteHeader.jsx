@@ -32,6 +32,7 @@ export const SiteHeader = ({ onNavigateHome, activePatternId, onThemeChange }) =
       label: t.navGroupPhilosophy,
       items: [
         { path: '/', label: t.applicationHome },
+        { path: '/use-cases', label: t.applicationUseCases },
         { path: '/extended-commit-graph', label: t.applicationExtendedCommitGraph }
       ]
     },
