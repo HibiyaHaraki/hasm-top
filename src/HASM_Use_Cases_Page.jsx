@@ -1,7 +1,10 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { useLanguage } from './i18n.js';
 import SiteHeader from './SiteHeader.jsx';
 import Footer from './Footer.jsx';
+import HasmVisualizerComponent from './hasm_visualizer/HasmVisualizerComponent.jsx';
+import { useColorTheme } from './theme/useColorTheme.js';
+import { localizeUseCaseModel, USE_CASE_HASM_MODELS } from './useCaseModels.js';
 
 const styles = `
   .HASM_UseCases { min-height: 100vh; display: flex; flex-direction: column; color: var(--theme-text); background: var(--theme-textbackground); font-family: "Yu Mincho", "游明朝", Georgia, serif; letter-spacing: 0.03em; line-height: 1.7; }
@@ -23,20 +26,32 @@ const styles = `
   .HASM_UseCases_Check { fill: none; stroke: var(--theme-accent-readable); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
   .HASM_UseCases_FlowLabels { display: flex; justify-content: space-between; gap: 8px; padding: 0 14px 14px; color: var(--theme-muted); font-size: 0.72rem; font-weight: 700; }
   .HASM_UseCases_FlowLabels span { text-align: center; }
-  .HASM_UseCases_Benefits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-  .HASM_UseCases_Benefit { min-height: 132px; padding: 18px; border: 1px solid var(--theme-border); border-radius: 12px; background: var(--theme-surface); }
-  .HASM_UseCases_BenefitIndex { color: var(--theme-accent-readable); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; }
-  .HASM_UseCases_Benefit h2 { margin: 8px 0 2px; font-size: 1.05rem; line-height: 1.35; }
-  .HASM_UseCases_Benefit p { margin: 0; color: var(--theme-muted); font-size: 0.88rem; }
+  .HASM_UseCases_Scenarios { margin: 0 0 24px; }
+  .HASM_UseCases_ScenarioLabel { margin: 0 0 10px; color: var(--theme-muted); font-size: 0.78rem; font-weight: 700; }
+  .HASM_UseCases_ScenarioGrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .HASM_UseCases_ScenarioButton { display: flex; gap: 10px; align-items: flex-start; min-width: 0; padding: 12px; color: var(--theme-text); background: var(--theme-surface); border: 1px solid var(--theme-border); border-radius: 10px; text-align: left; cursor: pointer; }
+  .HASM_UseCases_ScenarioButton:hover, .HASM_UseCases_ScenarioButton[aria-pressed="true"] { border-color: var(--theme-primary); background: var(--theme-soft); }
+  .HASM_UseCases_ScenarioButton:focus-visible { outline: 2px solid var(--theme-primary); outline-offset: 2px; }
+  .HASM_UseCases_ScenarioIndex { color: var(--theme-accent-readable); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; }
+  .HASM_UseCases_ScenarioName { font-size: 0.82rem; font-weight: 700; line-height: 1.35; }
+  .HASM_UseCases_Model { margin-top: 24px; padding: 20px; border: 1px solid var(--theme-border); border-radius: 14px; background: var(--theme-surface); }
+  .HASM_UseCases_ModelHeading { margin-bottom: 16px; }
+  .HASM_UseCases_ModelHeading h2 { margin: 4px 0 2px; font-size: clamp(1.2rem, 2.4vw, 1.7rem); line-height: 1.3; }
+  .HASM_UseCases_ModelHeading p { margin: 0; color: var(--theme-muted); font-size: 0.9rem; }
+  .HASM_UseCases_Model .visualizer-page { min-height: 0; padding: 0; gap: 10px; }
+  .HASM_UseCases_Model .graph-stage { height: min(56vh, 520px); min-height: 340px; flex: 0 0 auto; }
   @keyframes hasm-usecases-flow { to { stroke-dashoffset: -68; } }
   @keyframes hasm-usecases-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
   @media (max-width: 760px) {
     .HASM_UseCases_Hero { grid-template-columns: 1fr; gap: 28px; padding: 32px 0 36px; }
     .HASM_UseCases_Visual { max-width: 560px; }
-    .HASM_UseCases_Benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .HASM_UseCases_ScenarioGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .HASM_UseCases_Model { padding: 14px; }
+    .HASM_UseCases_Model .graph-stage { min-height: 320px; }
   }
   @media (max-width: 420px) {
-    .HASM_UseCases_Benefit { min-height: 120px; padding: 14px; }
+    .HASM_UseCases_ScenarioGrid { grid-template-columns: 1fr; }
+    .HASM_UseCases_ScenarioButton { padding: 10px 12px; }
     .HASM_UseCases_FlowLabels { font-size: 0.62rem; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -77,13 +92,20 @@ function ExperienceIllustration({ labels }) {
 }
 
 export const HASM_Use_Cases_Page = ({ onNavigateHome }) => {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
+  const { colorPattern } = useColorTheme();
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const selectedModel = useMemo(
+    () => localizeUseCaseModel(USE_CASE_HASM_MODELS[selectedIndex].model, language),
+    [language, selectedIndex],
+  );
+  const selectedScenario = t.useCasesScenarios[selectedIndex];
 
   return (
     <div className="HASM_UseCases">
       <style>{styles}</style>
       <SiteHeader onNavigateHome={onNavigateHome} />
-      <main className="HASM_UseCases_Inner">
+      <div className="HASM_UseCases_Inner">
         <section className="HASM_UseCases_Hero">
           <div>
             <div className="HASM_UseCases_Kicker">{t.useCasesKicker}</div>
@@ -92,16 +114,37 @@ export const HASM_Use_Cases_Page = ({ onNavigateHome }) => {
           </div>
           <ExperienceIllustration labels={t.useCasesFlow} />
         </section>
-        <section className="HASM_UseCases_Benefits" aria-label={t.useCasesKicker}>
-          {t.useCasesBenefits.map(([title, benefit], index) => (
-            <article className="HASM_UseCases_Benefit" key={title}>
-              <div className="HASM_UseCases_BenefitIndex">{String(index + 1).padStart(2, '0')}</div>
-              <h2>{title}</h2>
-              <p>{benefit}</p>
-            </article>
-          ))}
+        <section className="HASM_UseCases_Scenarios" aria-labelledby="hasm-usecases-scenario-label">
+          <h2 className="HASM_UseCases_ScenarioLabel" id="hasm-usecases-scenario-label">{t.useCasesScenarioList}</h2>
+          <div className="HASM_UseCases_ScenarioGrid">
+            {t.useCasesScenarios.map(([title], index) => (
+              <button
+                type="button"
+                className="HASM_UseCases_ScenarioButton"
+                key={USE_CASE_HASM_MODELS[index].id}
+                aria-pressed={selectedIndex === index}
+                onClick={() => setSelectedIndex(index)}
+              >
+                <span className="HASM_UseCases_ScenarioIndex">{String(index + 1).padStart(2, '0')}</span>
+                <span className="HASM_UseCases_ScenarioName">{title}</span>
+              </button>
+            ))}
+          </div>
         </section>
-      </main>
+        <section className="HASM_UseCases_Model" aria-labelledby="hasm-usecases-model-title">
+          <div className="HASM_UseCases_ModelHeading">
+            <div className="HASM_UseCases_Kicker">{t.useCasesModelTitle}</div>
+            <h2 id="hasm-usecases-model-title">{selectedScenario[0]}</h2>
+            <p>{selectedScenario[1]}</p>
+          </div>
+          <HasmVisualizerComponent
+            key={USE_CASE_HASM_MODELS[selectedIndex].id}
+            colorPattern={colorPattern}
+            model={selectedModel}
+            labels={t.useCasesVisualizerLabels}
+          />
+        </section>
+      </div>
       <Footer />
     </div>
   );
