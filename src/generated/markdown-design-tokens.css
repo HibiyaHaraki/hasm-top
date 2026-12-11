@@ -18,9 +18,9 @@
     color: var(--theme-on-accent);
     background: var(--main-color);
     border-right: 1px solid var(--theme-border);
-    font-family: "Yu Mincho", "游明朝", Georgia, serif;
+    font-family: var(--content-font-family);
     font-size: 1em;
-    line-height: 1.8;
+    line-height: 1.75;
     text-align: center;
     user-select: none;
 }
@@ -30,10 +30,10 @@
 .HASM_Markdown_Editor_EditorCol_Editor_LineNum>span {
     display: block;
     width: 100%;
-    height: 1.8em;
+    height: 1.75em;
     color: var(--theme-on-accent);
     background: var(--main-color);
-    line-height: 1.8;
+    line-height: 1.75;
 }
 
 
@@ -47,6 +47,8 @@
 
 :root {
     --base-font-size: 16px;
+    --content-font-family: "Yu Gothic", "游ゴシック", "Meiryo", "メイリオ", sans-serif;
+    --markdown-font-family: "Yu Mincho", "游明朝", "Georgia", serif;
     --theme-primary: #b28a55;
     --theme-secondary: #7c6548;
     --theme-surface: #f4f0e8;
@@ -111,10 +113,10 @@
     color: var(--editor-text);
     background: var(--editor-surface);
     border: 0;
-    font-family: "Yu Mincho", "游明朝", Georgia, serif;
+    font-family: var(--content-font-family);
     font-size: 1em;
-    line-height: 1.8;
-    letter-spacing: 0.03em;
+    line-height: 1.75;
+    letter-spacing: 0.015em;
     white-space: pre-wrap;
     overflow-wrap: break-word;
     word-break: break-word;
@@ -222,7 +224,7 @@
     color: var(--theme-muted);
     border-right: 1px solid var(--theme-border);
     font-size: 1em;
-    line-height: 1.8;
+    line-height: 1.75;
 }
 
 
@@ -230,28 +232,188 @@
 .HASM_Markdown_Editor_ViewerCol_Viewer {
     color: var(--theme-text);
     background: var(--theme-textbackground) !important;
+    font-family: var(--content-font-family);
+    font-size: 1em;
+    line-height: 1.75;
+    letter-spacing: 0.015em;
+    overflow-wrap: anywhere;
+}
+
+
+
+html body .MarkdownSyntax_Input,
+html body .MarkdownSyntax_Input *,
+html body .HASM_Markdown_Editor_ViewerCol_Viewer,
+html body .HASM_Markdown_Editor_ViewerCol_Viewer * {
+    font-family: var(--markdown-font-family);
+    letter-spacing: 0.03em;
+}
+
+
+
+.HASM_Markdown_Editor_ViewerCol_Viewer > :first-child {
+    margin-top: 0;
+}
+
+
+
+.HASM_Markdown_Editor_ViewerCol_Viewer > :last-child {
+    margin-bottom: 0;
 }
 
 
 
 .HASM_Markdown_Editor_ViewerCol_Viewer h1,
 .HASM_Markdown_Editor_ViewerCol_Viewer h2,
+.HASM_Markdown_Editor_ViewerCol_Viewer h3,
+.HASM_Markdown_Editor_ViewerCol_Viewer h4,
+.HASM_Markdown_Editor_ViewerCol_Viewer h5,
+.HASM_Markdown_Editor_ViewerCol_Viewer h6 {
+    margin: 1.5em 0 0.65em;
+    color: var(--theme-text);
+    font-weight: 600;
+    line-height: 1.7;
+}
+
+
+
+.HASM_Markdown_Editor_ViewerCol_Viewer h1 {
+    padding-bottom: 0.35em;
+    border-bottom: 1px solid var(--theme-border);
+    font-size: 1.8em;
+}
+
+
+
+.HASM_Markdown_Editor_ViewerCol_Viewer h2 {
+    font-size: 1.5em;
+}
+
+
+
 .HASM_Markdown_Editor_ViewerCol_Viewer h3 {
-    font-weight: 400;
-    line-height: 1.35;
+    font-size: 1.25em;
+}
+
+
+
+.HASM_Markdown_Editor_ViewerCol_Viewer h4 {
+    font-size: 1.1em;
+}
+
+
+
+.HASM_Markdown_Editor_ViewerCol_Viewer p {
+    margin: 0 0 1em;
+}
+
+
+
+.HASM_Markdown_Editor_ViewerCol_Viewer ul,
+.HASM_Markdown_Editor_ViewerCol_Viewer ol {
+    margin: 0 0 1.25em;
+    padding-inline-start: 1.6em;
+}
+
+
+
+.HASM_Markdown_Editor_ViewerCol_Viewer li + li {
+    margin-top: 0.3em;
+}
+
+
+
+.HASM_Markdown_Editor_ViewerCol_Viewer blockquote {
+    margin: 1.25em 0;
+    padding: 0.75em 1em;
+    border-left: 3px solid var(--theme-primary);
+    color: var(--theme-text);
+    background: var(--theme-soft);
+}
+
+
+
+.HASM_Markdown_Editor_ViewerCol_Viewer blockquote > :last-child {
+    margin-bottom: 0;
 }
 
 
 
 .HASM_Markdown_Editor_ViewerCol_Viewer a {
-    color: var(--theme-secondary);
+    color: var(--theme-accent-readable, var(--theme-secondary));
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.16em;
 }
 
 
 
 .HASM_Markdown_Editor_ViewerCol_Viewer code {
-    padding: 2px 5px;
+    padding: 0.12em 0.35em;
+    border: 1px solid var(--theme-border);
     background: var(--theme-soft);
+    font-family: var(--content-font-family);
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+}
+
+
+
+.HASM_Markdown_Editor_ViewerCol_Viewer pre {
+    max-width: 100%;
+    margin: 1em 0 1.25em;
+    padding: 1em;
+    overflow: auto;
+    border: 1px solid var(--theme-border);
+    background: var(--theme-soft);
+}
+
+
+
+.HASM_Markdown_Editor_ViewerCol_Viewer pre code {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: 0.9em;
+    overflow-wrap: normal;
+}
+
+
+
+.HASM_Markdown_Editor_ViewerCol_Viewer img {
+    max-width: 100%;
+    height: auto;
+}
+
+
+
+.HASM_Markdown_Editor_ViewerCol_Viewer hr {
+    margin: 1.75em 0;
+    border-color: var(--theme-border);
+}
+
+
+
+.HASM_Markdown_Editor_ViewerCol_Viewer table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+}
+
+
+
+.HASM_Markdown_Editor_ViewerCol_Viewer th,
+.HASM_Markdown_Editor_ViewerCol_Viewer td {
+    padding: 0.5em 0.75em;
+    border: 1px solid var(--theme-border);
+    text-align: left;
+}
+
+
+
+.HASM_Markdown_Editor_ViewerCol_Viewer th {
+    background: var(--theme-soft);
+    font-weight: 600;
 }
 
 
@@ -259,8 +421,6 @@
 /* Keep the raw input, rendered syntax, and line-number gutter on identical text metrics. */
 
 .HASM_Markdown_Editor_ViewerCol_Title {
-    background-color: var(--main-color);
-    color: var(--theme-on-accent, var(--text-color));
-    padding: 8px 16px;
-    font-weight: bold;
+    color: var(--theme-text);
+    background-color: var(--theme-surface);
 }

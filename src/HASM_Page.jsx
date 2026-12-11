@@ -522,7 +522,7 @@ const hasmPageStyles = `
 
 `;
 
-export const HASM_Page = ({ onNavigateToHasmPhilosophy, onNavigateToHasmApp, onNavigateToMarkdown, onNavigateToColorPattern, onNavigateToLogo, onNavigateToCreator, onNavigateToExtendedCommitGraph }) => {
+export const HASM_Page = ({ onNavigateToHasmPhilosophy, onNavigateToHasmApp, onNavigateToMarkdown, onNavigateToColorPattern, onNavigateToLogo, onNavigateToCreator, onNavigateToExtendedCommitGraph, onNavigateToUseCases }) => {
   const { t } = useLanguage();
 
   return (
@@ -870,6 +870,16 @@ export const HASM_Page = ({ onNavigateToHasmPhilosophy, onNavigateToHasmApp, onN
                   </div>
                   <button type="button" className="HASM_Page_SubAppButton" onClick={onNavigateToExtendedCommitGraph}>
                     {t.ecg.openPage}
+                  </button>
+                </div>
+
+                <div className="HASM_Page_SubAppCard">
+                  <div>
+                    <div className="HASM_Page_SubAppTitle">{t.applicationUseCases}</div>
+                    <p className="HASM_Page_SubAppDesc">{t.useCasesHomeDescription}</p>
+                  </div>
+                  <button type="button" className="HASM_Page_SubAppButton" onClick={onNavigateToUseCases}>
+                    {t.useCasesOpenPage}
                   </button>
                 </div>
               </div>

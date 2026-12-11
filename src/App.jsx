@@ -7,6 +7,7 @@ import { HASM_Color_Pattern_Page } from './HASM_Color_Pattern_Page';
 import { HASM_Logo_Explanation_Page } from './HASM_Logo_Explanation_Page';
 import { HASM_Creator_Page } from './HASM_Creator_Page';
 import { HASM_Blog_Page } from './HASM_Blog_Page';
+import { HASM_Use_Cases_Page } from './HASM_Use_Cases_Page';
 import { Extended_Commit_Graph } from './Extended_Commit_Graph.jsx';
 import './shared-controls.css';
 
@@ -23,6 +24,7 @@ function HomeRoute() {
     onNavigateToLogo={() => navigate('/logo')}
     onNavigateToCreator={() => navigate('/creator')}
     onNavigateToExtendedCommitGraph={() => navigate('/extended-commit-graph')}
+    onNavigateToUseCases={() => navigate('/use-cases')}
   />;
 }
 
@@ -52,6 +54,7 @@ function App() {
         <Route path="/logo" element={<HomeLinkRoute Page={HASM_Logo_Explanation_Page} />} />
         <Route path="/creator" element={<HomeLinkRoute Page={HASM_Creator_Page} />} />
         <Route path="/blog" element={<HomeLinkRoute Page={HASM_Blog_Page} />} />
+        <Route path="/use-cases" element={<HomeLinkRoute Page={HASM_Use_Cases_Page} />} />
         <Route path="/extended-commit-graph" element={<HomeLinkRoute Page={Extended_Commit_Graph} />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
